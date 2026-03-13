@@ -1,0 +1,7 @@
+{
+  "name": "kioskApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
