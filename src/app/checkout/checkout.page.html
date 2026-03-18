@@ -1,0 +1,114 @@
+<ion-content class="ion-padding">
+  <!-- HEADER -->
+  <div class="checkout-header">
+    <h1>Checkout</h1>
+  </div>
+
+  <!-- EMPTY CART -->
+  <div *ngIf="cart.length==0" class="empty-cart">
+    <ion-icon name="cart-outline"></ion-icon>
+    <h2>Your checkout is empty</h2>
+    <p>Do not reload your page</p>
+
+    <ion-button size="large" color="warning" (click)="backMenu()">
+      Start Order
+    </ion-button>
+  </div>
+
+  <div *ngIf="cart.length>0">
+    <!-- ORDER SUMMARY -->
+    <div class="summary-card" >
+      <div class="summary-title">
+        <h2>Order Summary</h2>
+        <span>{{cart.length}} items</span>
+      </div>
+
+      <div class="summary-list">
+        <div class="summary-item" *ngFor="let item of cart">
+          <div>
+            <h3>{{item.food.name}}</h3>
+            <p>Qty: {{item.quantity}}</p>
+          </div>
+
+          <span class="price"> ₱{{item.total | number:'1.2-2'}} </span>
+        </div>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <h2>₱{{getTotal() | number:'1.2-2'}}</h2>
+      </div>
+    </div>
+
+    <!-- PAYMENT METHOD -->
+    <div class="payment-section">
+      <h2>Select Payment</h2>
+
+      <div class="payment-grid">
+        <div
+          class="payment-card"
+          [class.active]="payment=='cash'"
+          (click)="payment='cash'"
+        >
+          <div class="icon">💵</div>
+          <p>Cash</p>
+        </div>
+
+        <div
+          class="payment-card"
+          [class.active]="payment=='gcash'"
+          (click)="payment='gcash'"
+        >
+          <div class="icon">📱</div>
+          <p>GCash</p>
+        </div>
+
+        <div
+          class="payment-card"
+          [class.active]="payment=='card'"
+          (click)="payment='card'"
+        >
+          <div class="icon">💳</div>
+          <p>Card</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER
+  <div class="checkout-footer">
+
+    <div class="footer-total">
+      <span>Total</span>
+      <h2>₱{{getTotal() | number:'1.2-2'}}</h2>
+    </div>
+
+    <ion-button
+      expand="block"
+      size="large"
+      color="warning"
+      (click)="placeOrder()"
+    >
+      Confirm Order
+    </ion-button>
+
+  </div> -->
+</ion-content>
+
+<ion-footer class="checkout-footer" *ngIf="cart.length>0">
+  <div class="footer-total">
+    <span>Total</span>
+    <h2>₱{{getTotal() | number:'1.2-2'}}</h2>
+  </div>
+
+  <ion-button
+    expand="block"
+    color="warning"
+    [disabled]="isPlacingOrder"
+    (click)="placeOrder()"
+  >
+    <ion-spinner *ngIf="isPlacingOrder"></ion-spinner>
+
+    <span *ngIf="!isPlacingOrder">Confirm Order</span>
+  </ion-button>
+</ion-footer>

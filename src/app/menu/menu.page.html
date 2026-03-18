@@ -1,0 +1,63 @@
+<ion-content fullscreen class="ion-padding">
+  <div class="theme-toggle" (click)="toggleTheme()">
+    <ion-icon [name]="isDark ? 'moon' : 'sunny'"></ion-icon>
+  </div>
+
+  <!-- CATEGORY SWIPER -->
+  <swiper-container
+    slides-per-view="2.5"
+    space-between="10"
+    free-mode="true"
+    class="category-swiper"
+  >
+    <swiper-slide *ngFor="let c of categories">
+      <div
+        class="category-card"
+        [class.active]="selectedCategory==c.id"
+        (click)="selectCategory(c.id)"
+      >
+        <ion-icon [name]="c.icon"></ion-icon>
+
+        <p>{{c.name}}</p>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+  <!-- FOOD GRID -->
+  <div class="food-section">
+    <div
+      class="food-card"
+      *ngFor="let food of filteredFoods"
+      (click)="openFood(food)"
+    >
+      <img [src]="food.image_path" />
+
+      <h3>{{food.name}}</h3>
+
+      <p class="price">₱{{food.price}}</p>
+    </div>
+  </div>
+
+  <!-- FLOATING CART BUTTON -->
+
+  <!-- <div class="floating-cart" (click)="openCart()">
+
+  <ion-icon name="cart"></ion-icon>
+
+  <span class="cart-count">
+    {{cartCount}}
+  </span>
+
+</div>   -->
+
+  <div class="floating-cart" *ngIf="cartCount > 0" (click)="openCart()">
+    <div class="cart-left">
+      <ion-icon name="cart"></ion-icon>
+      <span class="count">{{cartCount}}</span>
+    </div>
+
+    <div class="cart-text">View Order</div>
+
+    <div class="cart-total">₱{{cartTotal | number:'1.2-2'}}</div>
+  </div>
+</ion-content>

@@ -1,0 +1,146 @@
+<ion-content class="ion-padding">
+
+  <!-- FOOD HEADER -->
+  <div class="food-header">
+
+    <div class="back-btn" (click)="goBack()">
+  <ion-icon name="arrow-back"></ion-icon>
+</div>
+
+    <img [src]="food.image_path">
+
+    <h1>{{food.name}}</h1>
+
+    <p class="price">₱{{food.price}}</p>
+
+  </div>
+
+
+  <!-- FRIES SIZE -->
+
+  <div *ngIf="food.has_fries == 1">
+
+    <h2>Choose Fries  Size</h2>
+
+    <div class="option-grid">
+
+      <div
+        class="option-card"
+        *ngFor="let f of friesSizes"
+        [class.active]="friesSize?.name==f.name"
+        (click)="selectFries(f)"
+      >
+
+        <img [src]="f.img">
+
+        <p>{{f.name}}</p>
+         <span *ngIf="f.price>0">+₱{{f.price}}</span>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- DRINK -->
+
+  <div *ngIf="food.has_drink == 1">
+
+    <h2>Choose Drink</h2>
+
+    <div class="option-grid">
+
+      <div
+        class="option-card"
+        *ngFor="let d of drinks"
+        [class.active]="drink?.name==d.name"
+        (click)="selectDrink(d)"
+      >
+
+        <img [src]="d.img">
+
+        <p>{{d.name}}</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- DRINK SIZE -->
+
+  <div *ngIf="drink">
+
+    <h2>Drink Size</h2>
+
+    <div class="option-grid">
+
+      <div
+        class="option-card"
+        *ngFor="let s of drinkSizes"
+       [class.active]="drinkSize?.name==s.name"
+        (click)="selectDrinkSize(s)"
+      >
+
+        <p>{{s.name}}</p>
+
+    <span *ngIf="s.price>0">+₱{{s.price}}</span>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ADDONS -->
+
+  <div *ngIf="food.has_addons == 1">
+
+    <h2>Add-ons (optional)</h2>
+
+    <div class="option-grid">
+
+      <div
+        class="option-card"
+        *ngFor="let a of addonsList"
+        [class.active]="addons.includes(a)"
+        (click)="toggleAddon(a)"
+      >
+
+        <p>{{a.name}}</p>
+
+        <span style="margin-top: -15px;">+₱{{a.price}}</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<div class="qty-container">
+
+  <button class="qty-btn" (click)="decreaseQty()">−</button>
+
+  <span class="qty-number">{{quantity}}</span>
+
+  <button class="qty-btn" (click)="increaseQty()">+</button>
+
+</div>
+
+<ion-button 
+  expand="block" 
+  color="warning" 
+  class="ion-margin-top" 
+  size="large" 
+  (click)="addToCart()"
+  [disabled]="!isValidSelection()">
+
+  Add To Order
+
+</ion-button>
+</ion-content>

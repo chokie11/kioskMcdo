@@ -1,0 +1,101 @@
+<ion-content class="kitchen-page">
+
+  <!-- HEADER -->
+  <div class="kitchen-header">
+    <h1>Kitchen Orders</h1>
+  </div>
+
+  <!-- GRID -->
+  <div class="order-grid">
+
+  <div class="order-card" 
+     [ngClass]="order.status"
+     *ngFor="let order of orders">
+
+      <div class="order-top">
+        <h2>#{{order.queue_number}}</h2>
+        <span class="status" [ngClass]="order.status">
+          {{order.status}}
+        </span>
+      </div>
+
+     <div>
+       <p class="total">₱{{order.total}}</p>
+       <p class="total"> {{order.type}}</p>
+     </div>
+
+      <div class="actions">
+
+       <ion-button 
+  color="success" 
+  size="small" 
+  [disabled]="order.status !== 'pending'"
+  (click)="accept(order.id)">
+  Accept
+</ion-button>
+
+<ion-button 
+  color="warning" 
+  size="small" 
+  [disabled]="order.status !== 'preparing'"
+  (click)="complete(order.id)">
+  Done
+</ion-button>
+
+        <ion-button fill="outline" size="small" (click)="viewOrder(order)">
+          View
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MODAL -->
+<div class="order-modal" *ngIf="showModal" (click)="closeModal()">
+
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h2>Order #{{selectedOrder.queue_number}}</h2>
+        <ion-button fill="clear" (click)="closeModal()">✖</ion-button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="item-card" *ngFor="let item of orderItems">
+
+          <img [src]="item.image_path">
+
+          <div class="info">
+
+            <h3>{{item.name}} x{{item.quantity}}</h3>
+
+            <p *ngIf="item.fries_size">
+              🍟 {{item.fries_size}}
+            </p>
+
+            <p *ngIf="item.drink_name">
+              🥤 {{item.drink_name}} ({{item.drink_size}})
+            </p>
+
+            <p *ngIf="item.addons.length">
+              ➕ 
+              <span *ngFor="let a of item.addons; let last=last">
+                {{a.addon_name}}{{!last?', ':''}}
+              </span>
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

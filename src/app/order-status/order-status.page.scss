@@ -1,0 +1,84 @@
+/* PAGE */
+.status-page{
+--background:var(--bg-content);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* CONTAINER */
+.status-container{
+text-align:center;
+padding:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction: column;
+}
+
+/* TITLE */
+.title{
+font-size:22px;
+font-weight:700;
+color:var(--text);
+margin-bottom:10px;
+}
+
+/* QUEUE NUMBER */
+.queue-number{
+font-size:90px;
+font-weight:900;
+color:var(--primary);
+text-shadow:0 6px 20px rgba(255,199,44,0.4);
+animation:pulse 1.5s infinite;
+}
+
+/* WAIT TEXT */
+.waiting{
+margin-top:15px;
+font-size:16px;
+color:var(--sub-text);
+}
+
+/* STATUS BADGE */
+.status-badge{
+margin-top:20px;
+display:inline-block;
+padding:12px 26px;
+border-radius:30px;
+font-size:14px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:1px;
+color: var(--text);
+}
+
+/* STATUS COLORS */
+.status-badge.pending{
+background:#ffe5e5;
+color:#d6001c;
+}
+
+.status-badge.preparing{
+background:#fff3cd;
+color:#856404;
+}
+
+.status-badge.ready{
+background:#d4edda;
+color:#155724;
+}
+
+/* ANIMATION */
+@keyframes pulse{
+0%{ transform:scale(1); }
+50%{ transform:scale(1.08); }
+100%{ transform:scale(1); }
+}
+
+.order-again-btn{
+margin-top:30px;
+border-radius:25px;
+font-weight:bold;
+margin: 40px;
+}

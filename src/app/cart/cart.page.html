@@ -1,0 +1,108 @@
+<ion-content class="cart-page">
+
+  <!-- HEADER -->
+  <div class="cart-header">
+    <h1>Your Order</h1>
+  </div>
+
+  <!-- EMPTY CART -->
+  <div *ngIf="cart.length==0" class="empty-cart">
+    <ion-icon name="cart-outline"></ion-icon>
+    <h2>Your cart is empty</h2>
+    <p>Start adding your favorite meals</p>
+
+    <ion-button size="large"  color="warning"  (click)="backMenu()">
+      Start Order
+    </ion-button>
+  </div>
+
+  <!-- ORDER LIST -->
+  <div class="order-list" *ngIf="cart.length>0">
+
+    <div class="order-card" *ngFor="let item of cart; let i=index">
+
+      <div class="food-info">
+        <img [src]="item.food.image_path">
+
+        <div class="details">
+         <h2>{{item.food.name}} x{{item.quantity}}</h2>
+
+          <p *ngIf="item.fries">
+            🍟 {{item.fries?.name}}
+          </p>
+
+          <p *ngIf="item.drink">
+            🥤 {{item.drink?.name}} {{item.drinkSize?.name}}
+          </p>
+
+          <p *ngIf="item.addons?.length">
+            ➕ 
+            <span *ngFor="let a of item.addons; let last = last">
+              {{a.name}}{{!last ? ', ' : ''}}
+            </span>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="order-right">
+
+        <h3>₱{{item.total | number:'1.2-2'}}</h3>
+
+        <div class="qty-cart">
+
+<button (click)="decreaseQty(i)">−</button>
+
+<span>{{item.quantity}}</span>
+
+<button (click)="increaseQty(i)">+</button>
+
+</div>
+
+
+        <ion-button
+          color="danger"
+          size="small"
+          (click)="removeItem(i)">
+          <!-- <ion-icon name="trash"></ion-icon> -->
+           remove
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="cart-footer" *ngIf="cart.length>0">
+
+    <div class="total">
+      Total
+      <span>₱{{getTotal() | number:'1.2-2'}}</span>
+    </div>
+
+    <div class="buttons">
+
+      <ion-button
+        fill="outline"
+        size="large"
+        color="medium"
+        (click)="backMenu()"
+        shape="round">
+        Add More
+      </ion-button>
+
+      <ion-button
+        size="large"
+         color="warning"
+        (click)="checkout()"
+         shape="round">
+        Checkout
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

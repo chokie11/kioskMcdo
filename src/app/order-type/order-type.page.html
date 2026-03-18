@@ -1,0 +1,34 @@
+
+<ion-content [fullscreen]="true">
+<div class="kiosk-container">
+
+  <img src="\assets\image\logo_white.png" class="logo" alt="">
+    <h1 class="title">Welcome!</h1>
+    <p class="subtitle">How would you like your order?</p>
+
+    <ion-grid>
+      <ion-row class="choices">
+
+        <ion-col size="12" size-md="6">
+          <div class="choice-card dine" (click)="selectType('dinein')">
+            <ion-icon name="restaurant-outline"></ion-icon>
+            <h2>Dine In</h2>
+            <p>Enjoy your meal here</p>
+          </div>
+        </ion-col>
+
+        <ion-col size="12" size-md="6">
+          <div class="choice-card takeout" (click)="selectType('takeout')">
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <h2>Take Out</h2>
+            <p>Take your food to go</p>
+          </div>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+
+  </div>
+
+
+</ion-content>

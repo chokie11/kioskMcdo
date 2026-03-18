@@ -1,0 +1,32 @@
+<ion-content class="status-page">
+
+  <div class="status-container">
+
+    <img src="\assets\image\logo_colored.png" alt="">
+
+    <h2 class="title">Your Queue Number</h2>
+
+    <div class="queue-number">
+      #{{queue}}
+    </div>
+
+    <p class="waiting">Please wait while we prepare your order</p>
+
+    <div class="status-badge" [ngClass]="status">
+      {{status}}
+    </div>
+
+
+
+  </div>
+
+      <ion-button 
+  expand="block" 
+  color="warning" 
+  class="order-again-btn"
+  *ngIf="status=='ready'" 
+  (click)="backToMenu()">
+Back to menu
+
+</ion-button>
+</ion-content>
