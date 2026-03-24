@@ -29,6 +29,7 @@ export class CartPage implements OnInit {
 
   loadCart(){
     this.cart = this.cartService.getCart();
+    console.log(this.cart)
   }
 
 removeItem(index:number){

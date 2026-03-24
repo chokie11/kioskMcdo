@@ -124,10 +124,17 @@ addToCart(){
 
 const order = {
   food: {...this.food},
-  fries: this.friesSize ? {...this.friesSize} : null,
-  drink: this.drink ? {...this.drink} : null,
-  drinkSize: this.drinkSize ? {...this.drinkSize} : null,
-  addons: this.addons.map(a => ({...a})),
+
+  fries_size: this.friesSize ? this.friesSize.name : null,
+
+  drink_name: this.drink ? this.drink.name : null,
+  drink_size: this.drinkSize ? this.drinkSize.name : null,
+
+  addons: this.addons.map(a => ({
+    addon_name: a.name,
+    price: a.price
+  })),
+
   quantity: this.quantity,
   total: this.getTotal() * this.quantity
 };

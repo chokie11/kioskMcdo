@@ -13,7 +13,7 @@
      *ngFor="let order of orders">
 
       <div class="order-top">
-        <h2>#{{order.queue_number}}</h2>
+        <h2>#{{order.queue}}</h2>
         <span class="status" [ngClass]="order.status">
           {{order.status}}
         </span>
@@ -59,7 +59,7 @@
   <div class="modal-content" (click)="$event.stopPropagation()">
 
       <div class="modal-header">
-        <h2>Order #{{selectedOrder.queue_number}}</h2>
+        <h2>Order #{{selectedOrder.queue}}</h2>
         <ion-button fill="clear" (click)="closeModal()">✖</ion-button>
       </div>
 
@@ -67,11 +67,11 @@
 
         <div class="item-card" *ngFor="let item of orderItems">
 
-          <img [src]="item.image_path">
+          <img [src]="item.food.image_path">
 
           <div class="info">
 
-            <h3>{{item.name}} x{{item.quantity}}</h3>
+           <h3>{{item.food.name}} x{{item.quantity}}</h3>
 
             <p *ngIf="item.fries_size">
               🍟 {{item.fries_size}}
@@ -81,7 +81,7 @@
               🥤 {{item.drink_name}} ({{item.drink_size}})
             </p>
 
-            <p *ngIf="item.addons.length">
+           <p *ngIf="item.addons && item.addons.length">
               ➕ 
               <span *ngFor="let a of item.addons; let last=last">
                 {{a.addon_name}}{{!last?', ':''}}

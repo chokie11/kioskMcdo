@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import axios from 'axios';
 import { CartService } from '../services/cart.service';
+import { KioskService } from '../services/kiosk.service';
 
 @Component({
   selector: 'app-menu',
@@ -11,8 +12,11 @@ import { CartService } from '../services/cart.service';
 })
 export class MenuPage implements OnInit {
 
-  constructor(private router: Router,
-    private cartService: CartService) { }
+ constructor(
+  private router: Router,
+  private cartService: CartService,
+  private kioskService: KioskService
+) {}
 
 
   foods: any = [];
@@ -25,43 +29,74 @@ export class MenuPage implements OnInit {
   cartTotal = 0;
 isDark = false;
     ip: any;
-  ngOnInit() {
 
-    this.ip = localStorage.getItem('ipAddress');
 
-    const saved = localStorage.getItem('theme');
+    ngOnInit() {
 
-    if (saved === 'dark') {
-      this.enableDark();
-    }
+  const saved = localStorage.getItem('theme');
 
-    axios.get(`http://${this.ip}/kiosk/get_categories.php`)
-      .then(res => {
-        this.categories = res.data;
-
-        // 🔥 Move "New Meal" to first
-        const index = this.categories.findIndex(
-          (c: any) => c.name.toLowerCase() === 'new'
-        );
-
-        if (index > -1) {
-          const newMeal = this.categories.splice(index, 1)[0];
-          this.categories.unshift(newMeal);
-        }
-
-        if (this.categories.length) {
-          this.selectedCategory = this.categories[0].id;
-          this.filterFoods();
-        }
-
-      });
-    axios.get(`http://${this.ip}/kiosk/get_menu.php`)
-      .then(res => {
-        this.foods = res.data;
-        this.filterFoods();
-      });
-
+  if (saved === 'dark') {
+    this.enableDark();
   }
+
+  // ✅ GET FROM SERVICE
+  this.categories = [...this.kioskService.categories];
+  this.foods = [...this.kioskService.foods];
+
+  // 🔥 Move "New" to first
+  const index = this.categories.findIndex(
+    (c: any) => c.name.toLowerCase() === 'new'
+  );
+
+  if (index > -1) {
+    const newMeal = this.categories.splice(index, 1)[0];
+    this.categories.unshift(newMeal);
+  }
+
+  // ✅ DEFAULT CATEGORY
+  if (this.categories.length) {
+    this.selectedCategory = this.categories[0].id;
+    this.filterFoods();
+  }
+}
+
+  // ngOnInit() {
+
+  //   this.ip = localStorage.getItem('ipAddress');
+
+  //   const saved = localStorage.getItem('theme');
+
+  //   if (saved === 'dark') {
+  //     this.enableDark();
+  //   }
+
+  //   axios.get(`http://${this.ip}/kiosk/get_categories.php`)
+  //     .then(res => {
+  //       this.categories = res.data;
+
+  //       // 🔥 Move "New Meal" to first
+  //       const index = this.categories.findIndex(
+  //         (c: any) => c.name.toLowerCase() === 'new'
+  //       );
+
+  //       if (index > -1) {
+  //         const newMeal = this.categories.splice(index, 1)[0];
+  //         this.categories.unshift(newMeal);
+  //       }
+
+  //       if (this.categories.length) {
+  //         this.selectedCategory = this.categories[0].id;
+  //         this.filterFoods();
+  //       }
+
+  //     });
+  //   axios.get(`http://${this.ip}/kiosk/get_menu.php`)
+  //     .then(res => {
+  //       this.foods = res.data;
+  //       this.filterFoods();
+  //     });
+
+  // }
 
   toggleTheme() {
 
@@ -102,8 +137,6 @@ isDark = false;
     console.log(food);
     this.router.navigate(['/food-detail'], {
       state: { food: food }
-
-
     });
   }
 

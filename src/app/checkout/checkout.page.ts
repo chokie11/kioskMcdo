@@ -1,9 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import axios from 'axios';
 import { CartService } from '../services/cart.service';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-
+import { KioskService } from '../services/kiosk.service'; 
 @Component({
   selector: 'app-checkout',
   templateUrl: './checkout.page.html',
@@ -17,11 +15,11 @@ export class CheckoutPage implements OnInit {
   payment: any = null;
   ip: any;
   type: any = '';
-  constructor(
-    private cartService: CartService,
-    private router: Router,
-  private http: HttpClient
-  ) { }
+constructor(
+  private cartService: CartService,
+  private router: Router,
+  private kioskService: KioskService
+) {}
 
   ionViewWillEnter() {
     this.cart = this.cartService.getCart();
@@ -42,43 +40,44 @@ export class CheckoutPage implements OnInit {
   }
 
   isPlacingOrder: boolean = false;
-
-  placeOrder() {
- console.log('PLACE ORDER CLICKED');
+placeOrder() {
 
   if (this.isPlacingOrder) return;
 
   this.isPlacingOrder = true;
 
-  // this.type = localStorage.getItem('orderType');
-
-  const data = {
-    orders: this.cart,
+  const order = {
+    items: this.cart,
     total: this.getTotal(),
     payment: this.payment,
-    type:  localStorage.getItem('orderType')
+    type: localStorage.getItem('orderType'),
+    queue: this.generateQueue()
   };
 
-  this.http.post<any>(`http://${this.ip}/kiosk/place_order.php`, data)
-    .subscribe({
-      next: (res) => {
- console.log('PLACE ORDER CLICKED try');
-        const queue = res.queue;
+  try {
 
-        this.cartService.clearCart();
+    // ✅ ONLY ONE CALL
+    this.kioskService.addOrder(order);
 
-        this.router.navigate(['/order-status'], {
-          state: { queue: queue }
-        });
+    this.cartService.clearCart();
 
-      },
-      error: (err) => {
-        console.error(err);
-        this.isPlacingOrder = false;
-      }
+    this.router.navigate(['/order-status'], {
+      state: { queue: order.queue }
     });
 
+  } catch (e) {
+    console.error(e);
+    this.isPlacingOrder = false;
+  }
+
 }
+
+generateQueue(): string {
+  const type = localStorage.getItem('orderType') === 'dinein' ? 'D' : 'T';
+  const number = Math.floor(100 + Math.random() * 900);
+  return `${type}${number}`;
+}
+
   ngOnInit() {
   }
 

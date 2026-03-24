@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import axios from 'axios';
+import { KioskService } from '../services/kiosk.service';
+
 @Component({
   selector: 'app-order-status',
   templateUrl: './order-status.page.html',
@@ -11,48 +12,45 @@ export class OrderStatusPage implements OnInit {
 
 queue:any;
 status:any = "pending";
-constructor(private router:Router){}
+constructor(private router:Router,
+    private kioskService: KioskService){}
 
 interval:any;
   ip: any;
-ngOnInit(){
 
-    this.ip = localStorage.getItem('ipAddress');
-const nav = this.router.getCurrentNavigation();
-this.queue = nav?.extras.state?.['queue'];
+   ngOnInit() {
 
-if(!this.queue){
-  this.router.navigate(['/order-type']);
-  return;
-}
+    const nav = this.router.getCurrentNavigation();
+    this.queue = nav?.extras.state?.['queue'];
 
-this.checkStatus();
+    if (!this.queue) {
+      this.router.navigate(['/order-type']);
+      return;
+    }
 
-this.interval = setInterval(()=>{
-  this.checkStatus();
-},3000);
+    this.checkStatus();
+  }
 
-}
+  // ✅ GET STATUS FROM SERVICE
+  checkStatus() {
+    const order = this.kioskService.getOrderByQueue(this.queue);
 
-ionViewWillLeave(){
-  clearInterval(this.interval);
-}
+    if (order) {
+      this.status = order.status;
+    }
+  }
 
-checkStatus(){
-axios.get(`http://${this.ip}/kiosk/check_status.php?queue=`+this.queue)
-.then(res=>{
-  this.status = res.data.status;
-});
+  // 🔁 Re-check every time page becomes active
+  ionViewWillEnter() {
+    this.checkStatus();
+  }
 
-}
+  backToMenu() {
+    this.queue = null;
+    this.status = null;
 
-backToMenu(){
-  this.queue = null;     
-  this.status = null;    
-
-  this.router.navigate(['/order-type'], {
-    replaceUrl: true     
-  });
-}
-
+    this.router.navigate(['/order-type'], {
+      replaceUrl: true
+    });
+  }
 }

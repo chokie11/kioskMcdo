@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import axios from 'axios';
+import { KioskService } from '../services/kiosk.service';
 @Component({
   selector: 'app-kitchen',
   templateUrl: './kitchen.page.html',
@@ -8,40 +9,28 @@ import axios from 'axios';
 })
 export class KitchenPage implements OnInit {
 
-  constructor() { }
+  constructor(private kioskService: KioskService) {}
+
 
   orders: any[] = [];
   ip: any;
-  ngOnInit() {
 
-    
-    this.ip = localStorage.getItem('ipAddress');
-    this.loadOrders();
+ngOnInit() {
+  this.orders = this.kioskService.getOrders();
+}
 
-    setInterval(() => {
-      this.loadOrders();
-    }, 3000);
-  }
-
-  loadOrders() {
-    axios.get(`http://${this.ip}/kiosk/get_orders.php`)
-      .then(res => {
-        this.orders = res.data;
-      });
+ loadOrders() {
+    this.orders = this.kioskService.getOrders();
   }
 
   accept(id: any) {
-    axios.post(`http://${this.ip}/kiosk/update_status.php`, {
-      id: id,
-      status: 'preparing'
-    }).then(() => this.loadOrders());
+    this.kioskService.updateOrderStatus(id, 'preparing');
+    this.loadOrders();
   }
 
   complete(id: any) {
-    axios.post(`http://${this.ip}/kiosk/update_status.php`, {
-      id: id,
-      status: 'ready'
-    }).then(() => this.loadOrders());
+    this.kioskService.updateOrderStatus(id, 'ready');
+    this.loadOrders();
   }
 
   selectedOrder: any = null;
@@ -49,15 +38,9 @@ export class KitchenPage implements OnInit {
   showModal: boolean = false;
 
   viewOrder(order: any) {
-
     this.selectedOrder = order;
-
-    axios.get('http://localhost/kiosk/get_order_details.php?order_id=' + order.id)
-      .then(res => {
-        this.orderItems = res.data;
-        this.showModal = true;
-      });
-
+    this.orderItems = order.items; // ✅ no API needed
+    this.showModal = true;
   }
 
   closeModal() {

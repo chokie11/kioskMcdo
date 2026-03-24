@@ -27,20 +27,20 @@
         <div class="details">
          <h2>{{item.food.name}} x{{item.quantity}}</h2>
 
-          <p *ngIf="item.fries">
-            🍟 {{item.fries?.name}}
-          </p>
+         <p *ngIf="item.fries_size">
+  🍟 {{item.fries_size}}
+</p>
 
-          <p *ngIf="item.drink">
-            🥤 {{item.drink?.name}} {{item.drinkSize?.name}}
-          </p>
+<p *ngIf="item.drink_name">
+  🥤 {{item.drink_name}} {{item.drink_size}}
+</p>
 
-          <p *ngIf="item.addons?.length">
-            ➕ 
-            <span *ngFor="let a of item.addons; let last = last">
-              {{a.name}}{{!last ? ', ' : ''}}
-            </span>
-          </p>
+<p *ngIf="item.addons?.length">
+  ➕ 
+  <span *ngFor="let a of item.addons; let last = last">
+    {{a.addon_name}}{{!last ? ', ' : ''}}
+  </span>
+</p>
         </div>
 
       </div>
